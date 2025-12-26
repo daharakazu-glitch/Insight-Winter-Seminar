@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insight English Idioms - 精選英作文</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            /* 英語はTimes New Roman, 日本語はUDデジタル教科書体NK-Rを優先指定 */
+            font-family: 'Times New Roman', 'UD Digital Kyokashotai NK-R', 'UD デジタル教科書体 NK-R', 'Noto Sans JP', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .control-button {
+            transition: all 0.2s;
+        }
+        .control-button:active {
+            transform: scale(0.95);
+        }
+        /* 解説のターゲットフレーズ用スタイル：青文字＋下線＋太文字 */
+        .idiom-highlight {
+            color: #2563eb; /* blue-600 */
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+            font-weight: bold; /* ここを太字に設定 */
+        }
+        .explanation-panel {
+            transition: all 0.3s ease-in-out;
+        }
+        .recording {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-5xl">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-bold text-indigo-700 mb-2">Insight 精選英作文</h1>
+            <p class="text-gray-600 text-lg">熟語・構文マスターアプリ（全42問）</p>
+            <div class="mt-4 flex justify-center space-x-4 text-base">
+                <div class="flex items-center"><span class="w-3 h-3 bg-blue-500 rounded-full mr-2"></span>再生</div>
+                <div class="flex items-center"><span class="w-3 h-3 bg-green-500 rounded-full mr-2"></span>録音・採点</div>
+                <div class="flex items-center"><span class="w-3 h-3 bg-yellow-400 rounded-full mr-2"></span>解説</div>
+            </div>
+        </header>
+
+        <main class="space-y-8" id="main-content">
+            <!-- Chapter 16 -->
+            <section>
+                <div class="flex items-center mb-6">
+                    <div class="bg-indigo-600 text-white font-bold rounded-lg px-4 py-2 mr-3 shadow-md text-xl">Ch.16</div>
+                    <h2 class="text-3xl font-bold text-gray-800">形容詞を含む熟語 / 副詞のイメージ</h2>
+                </div>
+                <div id="sentences-16" class="space-y-6"></div>
+            </section>
+
+            <!-- Chapter 17 -->
+            <section>
+                <div class="flex items-center mb-6 mt-12">
+                    <div class="bg-purple-600 text-white font-bold rounded-lg px-4 py-2 mr-3 shadow-md text-xl">Ch.17</div>
+                    <h2 class="text-3xl font-bold text-gray-800">前置詞のイメージ / 名詞を含む熟語</h2>
+                </div>
+                <div id="sentences-17" class="space-y-6"></div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500 text-base pb-8">
+            <p>&copy; Insight English Learning Helper</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Data extracted from the PDF with highlighted idioms ---
+        // <span class="idiom-highlight">...</span> tags added to critical phrases based on explanations
+        const sentences = [
+            // Chapter 16: 形容詞を含む熟語/副詞のイメージ
+            { id: 887, category: '16', jp: "日本では家に入るときは靴を脱ぐことになっています。", en: "You <span class=\"idiom-highlight\">are supposed to take</span> your shoes off when you enter a house in Japan.", explanation: "<strong>be supposed to do</strong> で「～することになっている（規則・習慣）」を表します。" },
+            { id: 889, category: '16', jp: "アメリカのビッグマックの値段に私はショックを受けた。", en: "I <span class=\"idiom-highlight\">was shocked at</span> the price of a Big Mac in the US.", explanation: "<strong>be shocked at ...</strong> で「～にショックを受ける」。感情の原因を表す前置詞 at が使われます。" },
+            { id: '895-2', category: '16', jp: "多くの人が環境について心配している。", en: "Many people <span class=\"idiom-highlight\">are concerned about</span> the environment.", explanation: "<strong>be concerned about ...</strong> で「～について心配している、関心がある」。" },
+            { id: 901, category: '16', jp: "東大寺は大仏で有名だ。", en: "Todai-ji Temple <span class=\"idiom-highlight\">is famous for</span> its Great Buddha.", explanation: "<strong>be famous for ...</strong> で「～で（理由）有名だ」。" },
+            { id: 903, category: '16', jp: "私たちは自分自身の決断と行動に対する責任がある。", en: "We <span class=\"idiom-highlight\">are responsible for</span> our own decisions and actions.", explanation: "<strong>be responsible for ...</strong> で「～に対して責任がある」。" },
+            { id: 911, category: '16', jp: "私たちは喫煙の危険性を十分に認識すべきだ。", en: "We should <span class=\"idiom-highlight\">be fully aware of</span> the dangers of smoking.", explanation: "<strong>be aware of ...</strong> で「～に気づいている、～を認識している」。fully（十分に）で強調しています。" },
+            { id: 917, category: '16', jp: "公園は晴れた日を楽しむ人々でいっぱいだ。", en: "The park <span class=\"idiom-highlight\">is full of</span> people enjoying the sunny day.", explanation: "<strong>be full of ...</strong> で「～でいっぱいである」。enjoying...はpeopleを修飾する現在分詞です。" },
+            { id: 922, category: '16', jp: "地域社会でボランティア活動に関わっている生徒もいる。", en: "Some students <span class=\"idiom-highlight\">are involved in</span> volunteer work in the local community.", explanation: "<strong>be involved in ...</strong> で「～に関わっている、参加している」。" },
+            { id: 928, category: '16', jp: "日本語は構造と発音において英語とはまるで違う。", en: "Japanese <span class=\"idiom-highlight\">is completely different from</span> English in structure and pronunciation.", explanation: "<strong>be different from ...</strong> で「～とは異なる」。in structure... は「構造の点において」という限定を表します。" },
+            { id: '936-1', category: '16', jp: "気候変動は私たちの日々の活動と関係がある。", en: "Climate change <span class=\"idiom-highlight\">is related to</span> our daily activities.", explanation: "<strong>be related to ...</strong> で「～と関係がある」。" },
+            { id: 937, category: '16', jp: "教育は、すべての人にとってより良い社会を築くために不可欠だ。", en: "Education <span class=\"idiom-highlight\">is essential to building</span> a better society for all.", explanation: "<strong>be essential to ...</strong> で「～にとって不可欠だ」。ここでの to は前置詞なので、動詞の原形ではなく動名詞(building)が続きます。" },
+            { id: 942, category: '16', jp: "招き猫は外国人観光客に人気がある。", en: "Beckoning cat statues <span class=\"idiom-highlight\">are popular with</span> foreign tourists.", explanation: "<strong>be popular with ...</strong> で「～（人）に人気がある」。" },
+            { id: 945, category: '16', jp: "私たちは深刻な環境問題に直面している。", en: "We <span class=\"idiom-highlight\">are faced with</span> serious environmental problems.", explanation: "<strong>be faced with ...</strong> で「～（困難など）に直面している」。受動態の形で状態を表すことが多いです。" },
+            { id: 955, category: '16', jp: "その女性はペットボトルを拾っている。", en: "The woman is <span class=\"idiom-highlight\">picking up</span> a plastic bottle.", explanation: "<strong>pick up ...</strong> で「～を拾い上げる」。" },
+            { id: 966, category: '16', jp: "たくさんの本を読むことで、私は経験不足を補った。", en: "Reading a lot of books <span class=\"idiom-highlight\">made up for</span> my lack of experience.", explanation: "<strong>make up for ...</strong> で「～（不足・損失など）を埋め合わせる、補う」。" },
+            { id: '976-1', category: '16', jp: "樹木の伐採は環境や野生生物に影響を与える。", en: "<span class=\"idiom-highlight\">Cutting down</span> trees <span class=\"idiom-highlight\">affects</span> the environment and wildlife.", explanation: "<strong>cut down ...</strong> で「～（木など）を切り倒す」。affectは「～に影響を与える」という他動詞です。" },
+            { id: 992, category: '16', jp: "世界各地で山火事が発生している。", en: "Wildfires are <span class=\"idiom-highlight\">breaking out</span> in many parts of the world.", explanation: "<strong>break out</strong> で「（火事・戦争・疫病などが）急に発生する」。" },
+            { id: 1008, category: '16', jp: "紙の本は電池切れの心配がない。", en: "Paper books do not <span class=\"idiom-highlight\">run out of</span> batteries.", explanation: "<strong>run out of ...</strong> で「～（在庫・燃料など）を使い果たす、切らす」。" },
+            { id: 1034, category: '16', jp: "その男性はごみを捨てている。", en: "The man is <span class=\"idiom-highlight\">throwing away</span> trash.", explanation: "<strong>throw away ...</strong> で「～を捨てる」。" },
+            { id: 1038, category: '16', jp: "AI がますます多くの仕事を引き継ぐことになるだろう。", en: "AI <span class=\"idiom-highlight\">is likely to take over</span> more and more jobs.", explanation: "<strong>take over ...</strong> で「～を引き継ぐ、取って代わる」。be likely to do は「～しそうだ」。" },
+            { id: 1042, category: '16', jp: "人間の活動は気候システムに変化をもたらすことがある。", en: "Human activities can <span class=\"idiom-highlight\">bring about</span> changes in the climate system.", explanation: "<strong>bring about ...</strong> で「～（変化・結果など）を引き起こす、もたらす」。" },
+
+            // Chapter 17: 前置詞のイメージ/名詞を含む熟語
+            { id: 1062, category: '17', jp: "大学ではデータサイエンスを専攻したいです。", en: "I would like to <span class=\"idiom-highlight\">major in</span> data science in college.", explanation: "<strong>major in ...</strong> で「（大学で）～を専攻する」。" },
+            { id: '1067-2', category: '17', jp: "私たちは日常生活でコンピューターに大きく依存している。", en: "We <span class=\"idiom-highlight\">rely heavily on</span> computers in our daily lives.", explanation: "<strong>rely on ...</strong> で「～に頼る、依存する」。heavily（重く→大きく）で程度を強調しています。" },
+            { id: '1067-3', category: '17', jp: "私たちはAIに頼り過ぎてはいけない。", en: "We should not <span class=\"idiom-highlight\">depend too much on</span> AI.", explanation: "<strong>depend on ...</strong> で「～に頼る、依存する」。too muchで「頼りすぎる」ことを戒めています。" },
+            { id: 1075, category: '17', jp: "政府は教育にもっとお金を費やすべきだ。", en: "The government should <span class=\"idiom-highlight\">spend</span> more money <span class=\"idiom-highlight\">on</span> education.", explanation: "<strong>spend (Money/Time) on ...</strong> で「～に（金・時間）を費やす」。" },
+            { id: 1089, category: '17', jp: "ボランティアは地域社会の福祉に貢献している。", en: "Volunteers <span class=\"idiom-highlight\">contribute to</span> the community's well-being.", explanation: "<strong>contribute to ...</strong> で「～に貢献する、寄与する」。" },
+            { id: 1096, category: '17', jp: "私たちは変化する天候に適応する必要がある。", en: "We need to <span class=\"idiom-highlight\">adapt to</span> the changing weather conditions.", explanation: "<strong>adapt to ...</strong> で「～（環境など）に適応する、順応する」。" },
+            { id: 1109, category: '17', jp: "緊急時に、スマートフォンは助けを呼ぶのに使える。", en: "In case of emergency, smartphones can be used to <span class=\"idiom-highlight\">call for</span> help.", explanation: "<strong>call for ...</strong> で「～（助けなど）を求める、要求する」。In case of emergency（緊急の場合には）も重要表現。" },
+            { id: 1126, category: '17', jp: "環境への影響を考慮しなければならない。", en: "The environmental impact should <span class=\"idiom-highlight\">be taken into account</span>.", explanation: "<strong>take ... into account</strong> で「～を考慮に入れる」。ここでは受動態になっています。" },
+            { id: 1133, category: '17', jp: "廃棄物を適切に処分する必要がある。", en: "We need to <span class=\"idiom-highlight\">dispose of</span> waste properly.", explanation: "<strong>dispose of ...</strong> で「～を処分する、処理する」。" },
+            { id: '1136-2', category: '17', jp: "日々の生活でAIを使うという考えに、私は賛成です。", en: "I <span class=\"idiom-highlight\">agree with</span> the idea of using AI in our daily lives.", explanation: "<strong>agree with ...</strong> で「～（人・意見）に賛成する」。" },
+            { id: 1139, category: '17', jp: "私はストレスに対処するために音楽を聴く。", en: "I listen to music to <span class=\"idiom-highlight\">cope with</span> stress.", explanation: "<strong>cope with ...</strong> で「～（難局・ストレスなど）に対処する、うまく処理する」。" },
+            { id: '1165-1', category: '17', jp: "生徒はクラブ活動に参加すべきだ。", en: "Students should <span class=\"idiom-highlight\">take part in</span> club activities.", explanation: "<strong>take part in ...</strong> で「～に参加する」。participate in とほぼ同義。" },
+            { id: 1166, category: '17', jp: "育児で積極的な役割を果たす父親がますます増えている。", en: "More and more fathers are <span class=\"idiom-highlight\">playing an active role in</span> raising their children.", explanation: "<strong>play a role in ...</strong> で「～において役割を果たす」。" },
+            { id: 1173, category: '17', jp: "近い将来、AIが労働者に取って代わるだろう。", en: "AI will <span class=\"idiom-highlight\">take the place of</span> workers in the near future.", explanation: "<strong>take the place of ...</strong> で「～に取って代わる」。" },
+            { id: 1175, category: '17', jp: "睡眠不足は免疫系に影響を与えることがある。", en: "Lack of sleep can <span class=\"idiom-highlight\">have an effect on</span> your immune system.", explanation: "<strong>have an effect on ...</strong> で「～に影響を与える」。affect と同意の熟語表現。" },
+            { id: 1186, category: '17', jp: "ウォーキングは体重を減らすための簡単な方法だ。", en: "Walking is an easy way to <span class=\"idiom-highlight\">lose weight</span>.", explanation: "<strong>lose weight</strong> で「体重を減らす、痩せる」。逆に太るは gain weight。" },
+            { id: '1187-1', category: '17', jp: "多くの人がスマートフォンのテキストメッセージを使って連絡を取り合っている。", en: "Many people use text messaging on their smartphones to <span class=\"idiom-highlight\">keep in touch</span>.", explanation: "<strong>keep in touch</strong> で「連絡を取り合う」。" },
+            { id: 1203, category: '17', jp: "留学はあなたにとって大きな意味を持つことでしょう。", en: "Studying abroad will <span class=\"idiom-highlight\">make a big difference</span> to you.", explanation: "<strong>make a difference</strong> で「違いを生む、重要である、影響を与える」。" },
+            { id: 1204, category: '17', jp: "私たちは太陽エネルギーを利用できる。", en: "We can <span class=\"idiom-highlight\">make use of</span> solar energy.", explanation: "<strong>make use of ...</strong> で「～を利用する、活用する」。" },
+            { id: 1213, category: '17', jp: "この機会を利用して英語力を向上させます。", en: "I will <span class=\"idiom-highlight\">take advantage of</span> this opportunity to improve my English.", explanation: "<strong>take advantage of ...</strong> で「～（機会など）を利用する」。" },
+            { id: 1218, category: '17', jp: "人口の減少はいくつかの問題を引き起こすだろう。", en: "The population decline will <span class=\"idiom-highlight\">give rise to</span> several problems.", explanation: "<strong>give rise to ...</strong> で「～（悪い事態など）を引き起こす、生じさせる」。" }
+        ];
+
+        // --- Core Logic ---
+        
+        // Helper function to remove HTML tags for speech/recording
+        function stripHtml(html) {
+            let tmp = document.createElement("DIV");
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || "";
+        }
+
+        // Speech Synthesis & Recognition setup
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
+        let selectedVoice = null;
+
+        // Voice loading
+        function loadVoices() {
+            const voices = speechSynthesis.getVoices();
+            // Try to find a high quality US English voice
+            selectedVoice = voices.find(voice => voice.name.includes('Google US English')) ||
+                            voices.find(voice => voice.name.includes('Samantha')) ||
+                            voices.find(voice => voice.lang === 'en-US');
+        }
+        speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+        }
+
+        // Levenshtein Distance for similarity
+        function editDistance(s1, s2) {
+            s1 = s1.toLowerCase(); s2 = s2.toLowerCase();
+            const costs = [];
+            for (let i = 0; i <= s1.length; i++) {
+                let lastValue = i;
+                for (let j = 0; j <= s2.length; j++) {
+                    if (i == 0) costs[j] = j;
+                    else {
+                        if (j > 0) {
+                            let newValue = costs[j - 1];
+                            if (s1.charAt(i - 1) != s2.charAt(j - 1))
+                                newValue = Math.min(Math.min(newValue, lastValue), costs[j]) + 1;
+                            costs[j - 1] = lastValue;
+                            lastValue = newValue;
+                        }
+                    }
+                }
+                if (i > 0) costs[s2.length] = lastValue;
+            }
+            return costs[s2.length];
+        }
+
+        function calculateSimilarity(s1, s2) {
+            let longer = s1;
+            let shorter = s2;
+            if (s1.length < s2.length) { longer = s2; shorter = s1; }
+            const longerLength = longer.length;
+            if (longerLength === 0) return 1.0;
+            return (longerLength - editDistance(longer, shorter)) / parseFloat(longerLength);
+        }
+
+        // UI Creation
+        function createCard(data) {
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-shadow duration-300";
+            
+            // Clean text for onclick handlers
+            const cleanEnText = stripHtml(data.en).replace(/'/g, "\\'");
+
+            // NOTE: Removed 'font-bold' from the English answer paragraph
+            card.innerHTML = `
+                <div class="p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="inline-flex items-center justify-center h-10 w-14 bg-gray-100 text-gray-600 font-bold rounded text-lg tracking-wide">
+                            ${data.id}
+                        </span>
+                        <div class="flex space-x-2">
+                            <button onclick="toggleAnswer(this)" class="control-button text-sm bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full font-medium hover:bg-indigo-100 border border-indigo-200">
+                                答えを見る
+                            </button>
+                            <button onclick="toggleExplanation(this)" class="control-button text-sm bg-yellow-50 text-yellow-700 px-4 py-2 rounded-full font-medium hover:bg-yellow-100 border border-yellow-200">
+                                解説
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <p class="text-lg text-gray-500 font-medium mb-1">日本語</p>
+                        <p class="text-3xl text-gray-800 font-bold leading-relaxed tracking-wide">${data.jp}</p>
+                    </div>
+
+                    <div class="answer-section hidden mb-5 p-6 bg-gray-50 rounded-lg border border-gray-100">
+                        <p class="text-base text-indigo-600 font-medium mb-2">English Answer</p>
+                        <p class="text-4xl text-indigo-900 font-normal tracking-normal leading-relaxed font-serif">${data.en}</p>
+                    </div>
+
+                    <div class="explanation-panel hidden mb-5 text-xl bg-yellow-50 text-gray-700 p-6 rounded-lg border border-yellow-100 leading-relaxed">
+                        <span class="font-bold text-yellow-700 block mb-2 text-lg">Point</span>
+                        ${data.explanation}
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-gray-100 gap-4">
+                        <div class="flex space-x-4 w-full sm:w-auto justify-center">
+                            <button onclick="playAudio('${cleanEnText}')" class="control-button flex items-center justify-center w-14 h-14 rounded-full bg-blue-500 text-white hover:bg-blue-600 shadow-md" title="再生">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                            <button onclick="startRecording(this, '${cleanEnText}', this.closest('.p-6').querySelector('.result-area'))" class="control-button flex items-center justify-center w-14 h-14 rounded-full bg-green-500 text-white hover:bg-green-600 shadow-md" title="発音練習">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v3a3 3 0 01-3 3z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="result-area w-full sm:flex-1 min-h-[50px] flex items-center justify-center sm:justify-end text-lg text-gray-500">
+                        </div>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        // Functions exposed to HTML
+        window.toggleAnswer = (btn) => {
+            const container = btn.closest('.p-6');
+            const answerDiv = container.querySelector('.answer-section');
+            const isHidden = answerDiv.classList.contains('hidden');
+            
+            if (isHidden) {
+                answerDiv.classList.remove('hidden');
+                btn.textContent = '答えを隠す';
+                btn.classList.replace('bg-indigo-50', 'bg-indigo-100');
+            } else {
+                answerDiv.classList.add('hidden');
+                btn.textContent = '答えを見る';
+                btn.classList.replace('bg-indigo-100', 'bg-indigo-50');
+            }
+        };
+
+        window.toggleExplanation = (btn) => {
+            const container = btn.closest('.p-6');
+            const expDiv = container.querySelector('.explanation-panel');
+            const isHidden = expDiv.classList.contains('hidden');
+            
+            if (isHidden) {
+                expDiv.classList.remove('hidden');
+                btn.classList.replace('bg-yellow-50', 'bg-yellow-100');
+            } else {
+                expDiv.classList.add('hidden');
+                btn.classList.replace('bg-yellow-100', 'bg-yellow-50');
+            }
+        };
+
+        window.playAudio = (text) => {
+            if (speechSynthesis.speaking) speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text); // Text is already stripped of HTML
+            if (selectedVoice) utterance.voice = selectedVoice;
+            utterance.rate = 1.0; 
+            speechSynthesis.speak(utterance);
+        };
+
+        window.startRecording = (btn, correctText, resultArea) => {
+            if (!recognition) {
+                alert("このブラウザは音声認識に対応していません。ChromeまたはEdgeをご利用ください。");
+                return;
+            }
+
+            if (btn.classList.contains('recording')) {
+                recognition.stop();
+                return;
+            }
+
+            // UI Reset
+            resultArea.innerHTML = '<span class="text-gray-400 animate-pulse">聞いています...</span>';
+            btn.classList.add('recording', 'bg-red-500');
+            btn.classList.remove('bg-green-500');
+            
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                // correctText passed here is already stripped of HTML
+                const cleanCorrect = correctText.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").trim().toLowerCase();
+                const cleanTranscript = transcript.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").trim().toLowerCase();
+                
+                const similarity = calculateSimilarity(cleanCorrect, cleanTranscript);
+                const score = Math.round(similarity * 100);
+                
+                let feedbackColor = score >= 80 ? 'text-green-600' : score >= 60 ? 'text-yellow-600' : 'text-red-500';
+                let feedbackIcon = score >= 80 ? 'Excellent! 🎉' : score >= 60 ? 'Good! 👍' : 'Try again 💪';
+
+                resultArea.innerHTML = `
+                    <div class="text-right">
+                        <div class="text-base text-gray-400 mb-1">認識: "${transcript}"</div>
+                        <div class="font-bold text-xl ${feedbackColor}">${feedbackIcon} (${score}%)</div>
+                    </div>
+                `;
+            };
+
+            recognition.onend = () => {
+                btn.classList.remove('recording', 'bg-red-500');
+                btn.classList.add('bg-green-500');
+            };
+
+            recognition.onerror = (event) => {
+                btn.classList.remove('recording', 'bg-red-500');
+                btn.classList.add('bg-green-500');
+                resultArea.innerHTML = '<span class="text-red-400">エラーが発生しました</span>';
+                console.error(event.error);
+            };
+
+            recognition.start();
+        };
+
+        // Render Cards
+        document.addEventListener('DOMContentLoaded', () => {
+            const container16 = document.getElementById('sentences-16');
+            const container17 = document.getElementById('sentences-17');
+
+            sentences.forEach(data => {
+                const card = createCard(data);
+                if (data.category === '16') {
+                    container16.appendChild(card);
+                } else if (data.category === '17') {
+                    container17.appendChild(card);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
